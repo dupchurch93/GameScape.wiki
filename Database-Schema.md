@@ -1,4 +1,4 @@
-[[images/GameScapeDB.png]]
+[[/images/GameScapeDB.png]]
 ## `Users`
 
 | column name      | data type | details                   |
