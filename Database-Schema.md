@@ -1,5 +1,5 @@
 ![DB Schema](/images/GameScapeDB.png)
-
+Format: ![DB Schema](/images/GameScapeDB.png)
 ## `Users`
 
 | column name      | data type | details                   |
