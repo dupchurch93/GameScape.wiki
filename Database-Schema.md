@@ -57,7 +57,7 @@
 
 - Sequelize `belongsToMany` `Decks` through `DeckTags`
 
-## `DeckTags`
+## `DeckTags` (Join Table)
 
 | column name  | data type | details                |
 | :----------- | :-------: | :--------------------- |
