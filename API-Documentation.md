@@ -3,8 +3,8 @@ API routes are not user-facing and should only be used by developers.
 Resources:
 
 - [Users](#users)
-- [Recipes](#recipes)
-- [Ratings](#ratings)
+- [Decks](#decks)
+- [Saved](#ratings)
 - [Cupboards](#cupboards)
 
 ---
@@ -12,29 +12,29 @@ Resources:
 
 Endpoints for the `Users` resource:
 
-- [Log In](#log-in) - `POST /session`
-- [Sign Up](#sign-up) - `POST /users`
-- [Log Out](#log-out) - `DELETE /session`
-- [Retrieve Single User](#retrieve-single-user) - `GET /users/:id`
+- [Log In](#log-in) - `POST /api/session`
+- [Sign Up](#sign-up) - `POST /api/users`
+- [Log Out](#log-out) - `DELETE /api/session`
+- [Retrieve Single User](#retrieve-single-user) - `GET //api/session`
 
 ---
 ### Log In
 
 Logs in an existing user
 
-#### `POST /login`
+#### `POST /api/login`
 
 #### Body Parameters
 
 | Parameter    | Type     | Description                                  | Notes    |
 | :----------- | :------- | :------------------------------------------- | :------- |
-| `email`      | `string` | `or `email` of the user logging in           | required |
+| `email or username`      | `string` | email or username of the user logging in           | required |
 | `password`   | `string` | `password` of the user logging in            | required |
 
 #### Returns
 
 Returns a [current user object](#current-user-object) if successful and sets an
-HTTP-only auth cookie, and returns an error otherwise.
+JWT token cookie, and returns an error otherwise.
 
 ---
 
@@ -42,7 +42,7 @@ HTTP-only auth cookie, and returns an error otherwise.
 
 Creates a new user
 
-#### `POST /users/register`
+#### `POST /api/signup`
 
 #### Body Parameters
 
@@ -56,25 +56,26 @@ Creates a new user
 #### Returns
 
 Returns a [current user object](#current-user-object) if successful and sets an
-HTTP-only auth cookie, and returns an error otherwise.
+JWT token cookie, and returns an error otherwise.
 
 ---
 
 
-## Recipes
+## Decks
 
-Endpoints for the `recipes` resource:
+Endpoints for the `decks` resource:
 
-- [Retrieve All Recipes](#retrieve-all-Recipes) - `GET /recipes`
-- [Retrieve a Single Recipe](#retrieve-a-single-Recipe) - `GET /recipes/:id`
+- [Retrieve all saved decks](#retrieve-saved-decks) - `GET /api/decks`
+- [Retrieve a single deck](#retrieve-a-single-Recipe) - `GET /api/decks/:id`
+- [Retrieve decks by a specific tag](#retrieve-decks-by-tag) - `GET /api/decks/:tagId`
 
 ---
 
-### Retrieve All Recipes
+### Retrieve Saved Decks
 
-Retrieves all the Recipes
+Retrieves all saved decks
 
-#### `GET /recipes`
+#### `GET /api/decks`
 
 #### Query Parameters
 
@@ -82,79 +83,46 @@ Filters
 
 | Parameter | Type     | Description                                                           | Notes                               |
 | :-------- | :------- | :-------------------------------------------------------------------- | :---------------------------------- |
-| `limit`   | `number` | `limit` of how many Recipes can be retrieved at one time              | optional, default of 20, max of 100 |
-| `cursor`  | `number` | a `cursor` for use in pagination, starting point of the list returned | optional                            |
+| `limit`   | `number` | `limit` of how many Recipes can be retrieved at one time              | optional, default of 10|                     |
 
 #### Returns
 
-Returns an array of [Recipe object](#Recipe-object)s if successful, and returns
+Returns an array of [Deck objects](#Deck-object)s if successful, and returns
 an error otherwise
 
 ---
 
-### Retrieve a Single Recipe
+### Retrieve a Single Deck
 
-Retrieves a single Recipe with the specified id
+Retrieves a single Deck with the specified id
 
-#### `GET /recipes/:id`
+#### `GET /api/deck/:id`
 
 #### Path Parameters
 
 | Parameter | Type | Description                    | Notes    |
 | :-------- | :--- | :----------------------------- | :------- |
-| `id`      | `ID` | `id` of the Recipe to retrieve | required |
+| `id`      | `ID` | `id` of the deck to retrieve | required |
 
 #### Returns
 
-Returns a [Recipe object](#Recipe-object) if successful, and returns an error
+Returns a [Deck object](#Deck-object) if successful, and returns an error
 otherwise.
+### Retrieve Decks by Tag
 
-## Cupboards
+Retrieves all decks of a specified tag
 
-Endpoints for the `Cupboards` resource:
-
-- [Retrieve All Cupboards](#retrieve-all-Cupboards) - `GET /Cupboards`
-- [Retrieve a Single Cupboard](#retrieve-a-single-Cupboard) - `GET /Cupboards/:id`
-
----
-
-### Retrieve All Cupboards
-
-Retrieves all the Cupboards
-
-#### `GET /cupboards/saved`
-
-#### Query Parameters
-
-Filters
-
-| Parameter | Type     | Description                                                           | Notes                               |
-| :-------- | :------- | :-------------------------------------------------------------------- | :---------------------------------- |
-| `limit`   | `number` | `limit` of how many Cupboards can be retrieved at one time            | optional, default of 20, max of 100 |
-| `cursor`  | `number` | a `cursor` for use in pagination, starting point of the list returned | optional                            |
-
-#### Returns
-
-Returns an array of [Cupboard object](#Cupboard-object)s if successful, and returns
-an error otherwise
-
----
-
-### Retrieve a Single Cupboard
-
-Retrieves a single Cupboard with the specified id
-
-#### `GET /cupboards/:cupboardname`
+#### `GET /api/deck/:tagId`
 
 #### Path Parameters
 
-| Parameter | Type | Description                      | Notes    |
-| :-------- | :--- | :------------------------------- | :------- |
-| `name`      | `string` | `name` of the Cupboard to retrieve | required |
+| Parameter | Type | Description                    | Notes    |
+| :-------- | :--- | :----------------------------- | :------- |
+| `id`      | `ID` | `id` of the tag to retrieve | required |
 
 #### Returns
 
-Returns a [Cupboard object](#Cupboard-object) if successful, and returns an error
+Returns an array of [Deck objects](#Deck-objects) if successful, and returns an error
 otherwise.
 
 ## Ratings
