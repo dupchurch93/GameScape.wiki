@@ -1,5 +1,4 @@
-Schema for PostgresQL using Sequelize ORM
-[[images/GameScapeDB.png]]
+![DB Schema](/images/GameScapeDB.png)
 
 ## `Users`
 
