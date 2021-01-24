@@ -1,5 +1,5 @@
 Schema for PostgresQL using Sequelize ORM
-[[images/GoodCooksSchema.png]]
+[[images/GameScapeDB.png]]
 
 ## `Users`
 
@@ -32,7 +32,7 @@ Schema for PostgresQL using Sequelize ORM
 
 - Sequelize `hasMany` `Ratings` association
 - Sequelize `belongsToMany` `Cupboards` through `CupboardRecipes`
-- Sequelize `hasMany` `Ratings` 
+- Sequelize `hasMany` `Ratings`
 
 ## `Cupboard`
 
@@ -72,7 +72,4 @@ Schema for PostgresQL using Sequelize ORM
 - `content` is allowed to be null so users can add star ratings without reviews
 - `starRating` is required for any `Rating`
 - Sequelize `belongsTo` `Recipes`
-- Sequelize `belongsTo` `Users` 
-
-
-
+- Sequelize `belongsTo` `Users`
