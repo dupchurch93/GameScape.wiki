@@ -65,7 +65,8 @@ JWT token cookie, and returns an error otherwise.
 
 Endpoints for the `decks` resource:
 
-- [Retrieve all saved decks](#retrieve-saved-decks) - `GET /api/decks`
+- [Retrieve all saved decks](#retrieve-saved-decks) - `GET /api/savedDecks`
+- [Retrieve all decks](#retrieve-decks) - `GET /api/decks`
 - [Retrieve a single deck](#retrieve-a-single-Recipe) - `GET /api/decks/:id`
 - [Retrieve decks by a specific tag](#retrieve-decks-by-tag) - `GET /api/decks/:tagId`
 
@@ -74,6 +75,27 @@ Endpoints for the `decks` resource:
 ### Retrieve Saved Decks
 
 Retrieves all saved decks
+
+#### `GET /api/savedDecks`
+
+#### Query Parameters
+
+Filters
+
+| Parameter | Type     | Description                                                           | Notes                               |
+| :-------- | :------- | :-------------------------------------------------------------------- | :---------------------------------- |
+| `limit`   | `number` | `limit` of how many Recipes can be retrieved at one time              | optional, default of 10|                     |
+
+#### Returns
+
+Returns an array of [Deck objects](#Deck-object)s if successful, and returns
+an error otherwise
+
+---
+
+### Retrieve Decks
+
+Retrieves all decks
 
 #### `GET /api/decks`
 
