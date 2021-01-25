@@ -4,47 +4,110 @@ User-facing routes
 
 Log In Page
 
-### Routes Used
-
-- [`GET /users/login`]
-- [`POST/users/login`]
+### API Routes Used
+- [`POST /login`]
 
 ## `/register`
 
 Registration page
 
-### Routes Used
+### API Routes Used
 
-- [`GET /users/register`]
-- [`POST /users/register`]
+- [`POST /signup`]
 
-## `/home`
+## `/`
 
-Authentication required to access
+Authentication required to have all features, but generic splash page will display otherwise.
 
-Navigation bar, list of chirps, chirp creation form, chirp edit form, chirp
-delete button, chirp like/unlike button
+Search bar, user profile and icon, saved decks, create new deck and navigation bar.
 
 ### API Routes Used
 
-- [`GET /api/chirps`](./API-Documentation#retrieve-all-chirps)
-- [`POST /api/chirps`](./API-Documentation#create-a-chirp)
-- [`POST /api/chirps/:id/likes`](./API-Documentation#like-a-chirp)
-- [`DELETE /api/chirps/:id/likes`](./API-Documentation#unlike-a-chirp)
-- [`PUT /api/chirps/:id`](./API-Documentation#edit-a-chirp)
-- [`DELETE /api/chirps/:id`](./API-Documentation#delete-a-chirp)
+Logged in
+- [`GET /api/savedDecks`]
 
-## `/chirps/:id`
+Logged out
+- [`GET /api/decks`]
+
+Both
+- [`GET /api/tags`]
+
+
+## `/gates`
 
 Authentication required to access
 
-Navigation bar, details for specified chirp, chirp edit form, chirp
-delete button, chirp like/unlike button
+Displays all saved user decks. User can study from here or unsave any decks.
 
 ### API Routes Used
 
-- [`GET /api/chirps`](./API-Documentation#retrieve-a-single-chirp)
-- [`POST /api/chirps/:id/likes`](./API-Documentation#like-a-chirp)
-- [`DELETE /api/chirps/:id/likes`](./API-Documentation#unlike-a-chirp)
-- [`PUT /api/chirps/:id`](./API-Documentation#edit-a-chirp)
-- [`DELETE /api/chirps/:id`](./API-Documentation#delete-a-chirp)
+- [`GET /api/savedDecks`]
+- [`DELETE /api/savedDecks/:id`]
+
+## `/gates/new`
+
+Authentication required to access
+
+Create a new deck to study and add tags to the deck.
+
+### API Routes Used
+
+- [`POST /api/decks`]
+- [`POST /api/savedDecks`]
+
+## `/gates/explore`
+
+Authentication required to save/unsave decks.
+
+Browse other decks to study and save/unsave list to your own deck.
+
+### API Routes Used
+
+- [`GET /api/decks`]
+- [`POST /api/savedDecks`]
+- [`DELETE /api/savedDecks/:id`]
+
+## `/gates/areas`
+
+Authentication required to save/unsave decks.
+
+Browse other decks to study and save to your own list.
+
+### API Routes Used
+
+- [`GET /api/tags`]
+- [`POST /api/savedDecks`]
+- [`DELETE /api/savedDecks/:id`]
+
+
+## `/dungeon/:id`
+
+Authentication required to save/unsave.
+
+Page to display a specific deck that you can study. Can also save or unsave the deck from here.
+
+### API Routes Used
+
+- [`GET /api/savedDecks`]
+- [`POST /api/savedDecks`]
+- [`DELETE /api/savedDecks/:id`]
+
+## `/dungeon/:id/combat`
+
+Authentication required to access.
+
+Studying the deck itself. Questions are display from here on cards.
+
+### API Routes Used
+
+- [`GET /api/questions`]
+
+## `/dungeon/:id/victory`
+
+Authentication required to access.
+
+Page displayed when finishing the deck. Shows how well user did and allocates experience earned.
+
+### API Routes Used
+
+- [`PUT /api/users`]
