@@ -51,7 +51,7 @@ a form**, so that I can **access my private information**.
 ## Signup
 
 As an **unauthorized user**, I want to **be able to sign up for the website
-via a signup form**, so that I can **access GoodCooks**.
+via a signup form**, so that I can **access GameScape**.
 
 ### Questions
 
@@ -86,12 +86,20 @@ via a signup form**, so that I can **access GoodCooks**.
 
 ## Demo User
 
-As a **first-time user who just wants to demo GoodCooks**, I want to **be able to
+As a **first-time user who just wants to demo GameScape**, I want to **be able to
 try out the site with a demo user login via a single button click on the login
-and signup form**, so that I can **access GoodCooks without having to go through
+and signup form**, so that I can **access GameScape without having to go through
 the trouble of creating a new account**.
 
-...Questions and Acceptance Criteria
+### Questions
+- What routes are used?
+  - The login route will be utilized with demo/test user information
+- Will the demo user have all functionality of a normal user?
+  - Yes, the demo user can save and delete decks, study decks, and search decks
+
+1. **Given** that I am a logged out user
+  - **When** I click the demo user button
+  - **Then** I will be logged into a demo account.
 
 ## Logout
 
@@ -99,240 +107,106 @@ As a **logged-in user**, I want to **logout via a button on the navigation
 bar**, so that I can **hide my account information to the rest of the users
 on this device**.
 
-...Questions and Acceptance Criteria
+### Questions
+- What routes will be utlizied?
+  - The user logout route will be used to delete the user token
+Where will the user be redirected to when logged out?
+  - The user will be redirected to the logged out, home page
 
-## See all the Recipes
+1. **Given** that I am a logged in user
+  - **When** I click the logout button
+  - **Then** I will be logged out of the website, with my user token being removed from state.
+2. **When** I log out
+  - **Then** I will be redirected to the home page as a logged out user.
 
-As a **logged-in user**, I want to **see all the recipes in GoodCooks**, so that I can **view individual recipes, rate recipes, and save recipes**.
+## See all the Decks
+
+As a **logged-in user**, I want to **see all the decks in GameScape**, so that I can **preview decks and save them for study**.
 
 ### Questions
-- Will the user need to be logged in to see the recipes?
-  - Users can see recipes whether logged in or logged out
-- What routes should we use for viewing all the recipes?
-  - User will view all recipes at the `/recipes` route
-- What will happen when the user clicks on a recipe?
-  - User will be directed to the `recipe/:id` route for the recipe
-- What happens when the user saves the recipe?
-  - The recipe is added the `To Cook` cupboard
-- What route will this call when the user saves the recipe?
-  - This will call the `POST /api/recipes/:id/cupboard/toCook` route
-- What happens if the recipe is already saved in the `To Cook` or `Cooked` cupboards?
-  - The button would display which cupboard was already located and display a drop down if they wished to change it
-- What happens when the user leaves a rating for a recipe?
-  - The recipe will have a rating added to it for the number of stars the user clicks
-- What route will this call when the user rates the recipe?
-  - This will call the `POST /api/recipes/:id/ratings/` route
-- What happens if the has already rated the recipe?
-  - The user's current rating will be displayed next to the recipe and they can edit it if they choose to
+- Will the user need to be logged in to see the decks?
+  - Users can see decks whether logged in or logged out
+- What routes should we use for viewing all the decks?
+  - User will view all decks at the `/adventures/explore` route
+- What will happen when the user clicks on a deck?
+  - User will be directed to the `/adventures/preview/:deckId` route for the deck
+- What happens when the user saves the deck?
+  - The deck is added the `SavedDecks` table for that userId and deckId
+- What route will this call when the user saves the deck?
+  - This will call the `POST /api/decks/savedDecks/:id` route
+- What happens if the deck is already saved in the SavedDeck for the user?
+  - The deck will not be displayed in the explore decks page
+
 
 ### Acceptance Criteria
 
 1. **Given** that I'm a user who has not signed up yet and
-   - **When** I'm on the `/recipes` route
-   - **Then** there will be recipes to view, but I will not be able to rate or save recipes.
-2. **When** I click on a recipe link
-   - **Then** I will be redicted to that recipe's page of route `/recipes/:id`.
-3. **When** I try to save or rate a recipe
-   - **Then** there will be a popup message that say `Please login or sign up in order to save or rate recipes`.
+   - **When** I'm on the `/adventures/explore` route
+   - **Then** I will be able to see all decks and go to their preview pages
+2. **When** I click on a deck link
+   - **Then** I will be redicted to that deck's page of route `/adventures/preview/:deckId`.
 3. **Given** that I am a user that is logged in
-   - **When** I click on a recipe link
-   - **Then** I will be redicted to that recipe's page of route `/recipes/:id`.
-4. **When** I try to save a recipe
-   - **Then** I will be redicted to that recipe's page of route `/recipes/:id`.
+   - **When** I click on a deck link
+   - **Then** I will be redicted to that deck's page of route `/adventures/preview/:deckId`.
+   1. **Given** that I'm a user that is logged in
+   - **When** I'm on the `/adventures/explore` route
+   - **Then** I will be able to see all decks that I do not already have saved.
 
-## Add recipe to a Cupboard
-As a user, I want to be able to add a recipe to my cupboard.
+## Saved and Unsave Decks
+As a user, I want to be able to save or delete decks that I want to study or don't want to keep studying anymore.
 
 ### Questions
-- Will the the user need to be logged in to see their cupboards?
+- Will the the user need to be logged in to see their saved decks?
   - Yes
-- How many cupboards will a user have?
-  - The user will have 3 cupboards: cooked, uncooked, favorited
-- How can a user add a cupboard?
-  - The user will just need to push a button that says something along the lines of "Add to Cupboard".
+- How can a user save a deck?
+  - The user will have access to a `save` button on the `/adventures/preview/deckId` route for all decks that are not saved
+- How can a user unsave a deck?
+  - If the deck is already saved then the `save` button will instead render as a `unsave` button to delete the deck from their saved decks
 
 ### Acceptance Criteria
 
 1. **Given** that I'm a **logged-in user**, and
-   - **When** I'm on the  route `/recipes/:id`
-   - **Then** there will be a button to add the recipe to a cupboard
-1
-## Delete recipe from a Cupboard
-As a **logged-in user**, I want to be able to delete a recipe to my cupboard.
+   - **When** I'm on the  route `/adventures/preview/deckId` for an unsaved deck
+   - **Then** there will be a button to save the deck
+2. **Given** that I'm a **logged-in user**, and
+   - **When** I'm on the  route `/adventures/preview/deckId` for a saved deck
+   - **Then** there will be a button to unsave the deck
+
+## Study Decks
 
 ### Questions
-- What routes should use to add recipes to a cupboard?
-  - adding later
-- Is this action recoverable?
-  - yes, recipes can be added back to a users cupboard
+- Will the user need to be logged in to study decks?
+  - Yes, the user will need to be logged in to study a deck as the application keeps track of score
+- What path will the user use to study the deck?
+  - The users will be directed to `/adventures/deckId` when choosing to study a deck (either from their saved decks list or from the deck preview page from route `/adventures/previews/deckId`)
+- What will a user who is not logged in see when trying to go the study route, `/adventures/deckId`?
+  - The user will be prompted to sign in in order to actually study the deck
+- How will the user get the answer for the displayed question?
+  - There will be a `show answer button` at the bottom of the flash card
+- How will the user show the next question after the answer?
+  - The user will have two buttons, each which will show the next question. One `correct` and one `incorrect` button to keep track of the users score
+- What will the user see when all questions have been answered?
+  - The user will see a victory screen which displays the number of correct answers over the study deck
+- What route will the update thunk use in order to update the users score in the database?
+  - The thunk will use the `PATCH /api/decks/savedDecks/:id` with the id params to send the updated scores
 
 ### Acceptance Criteria
 
-1. **Given** that I'm a user who is logged in and
-   - **When** I'm on the  route `GET /cupboards/:id`
-   - **Then** there will be a button to delete the recipe from a cupboard
-
-## Create a Rating
-
-As a **logged-in user**, I want to **create a rating via a form at the bottom of the
-recipe page**, so that I can **tell others my thoughts on the recipe**.
-
-### Questions
-
-- Will the user need to provide a star rating and a text rating?
-  - No. Only a star rating is required. The user may leave the text field blank.
-- How can a user leave a rating?
-  - The user can leave just a star rating by clicking the stars below each recipe, or leave a full review.
-
-### Acceptance Criteria
-
-1. **Given** that I'm a user who is logged in and
-   - **When** I'm on the `/recipes/:id` route
-   - **Then** there will be five empty stars to give a rating and/or a button to submit a full review.
-2. **When** I try to leave a review without providing a star rating
-   - **Then** at the top of the form, I will see a red message
-     `A star rating is required to submit a rating.`
-3. **Given** that I have already left a review on a recipe
-    **When** I try to update the review and
-    **When** I am on the `/recipes/:id/ratings`
-      - **Then** I will see an edit button that reads
-        `Edit your rating.`
-
-## Edit a Rating
-
-As a **logged-in user**, I want to **be able to edit my own rating that I created
-and show others that I edited it**, so that I can **better convey my thoughts
-and let others know that my thoughts may have changed**.
-
-As a **logged-in user**, I want to **see if ratings that other users made have
-been edited**, so that I can **see if there was a difference in their original
-rating**.
-
-  ### Questions
-
-  - What if the user already has a review written?
-    - A user can update their star rating and written review.
-  - What if the user has a star rating but no text rating?
-    - A user may update their rating, which includes adding text.
-  - What is the user deletes all their text?
-    - A user can remove their text review
-  - What if a user wants to remove their star rating?
-    - A star rating is required; if the user wants to remove the star rating they must
-      delete their rating entirely.
-
-  ### Acceptance Criteria
-
-    1. **Given** that I'm a user who is logged in and
-      - **When** I'm on the `/recipes/:id/ratings` route
-      - **Then** there will be my previous star rating displayed under the recipe.
-    2. **When** I try to change my star rating on the recipe
-      - **Then** I will see the star rating change in the UI as I hover
-          over the new score and
-        **Then** I will see a success message
-        `Star rating updated.`
-    3. **Given** that I have already left a review on a recipe
-        **When** I am on the `/recipes/:id` or `/profile/ratings`
-        **When** I want to edit my rating
-          - **Then** I will see an edit button that reads
-            `Edit your rating.`
-    4. **Given** that I have already left a review on a recipe
-        **When** I am on the `/recipes/:id` or `/profile/ratings`
-        **When** I have submitted my updated rating
-          - **Then** I will see my rating successfully updated with an edited flag and the message
-            `Rating sucessfully updated.` or an `error`
-
-## Delete a Rating
-
-As a **logged-in user**, I want to **be able to delete my own rating**, so that I
-can **retract my thoughts from the rest of the users so none of the users in
-GoodCooks can see it anymore, including myself**.
-
- ### Questions
-
-  - What if a user wants to remove only their star rating?
-    - A star rating is required; if the user wants to remove the star rating they must
-      delete their rating entirely.
-  - Is this action recoverable?
-    - No, this action is permanent, and the
-
-## Save a Recipe to a Cupboard
-
-As a **logged-in user**, I want to **be able to like a recipe**, so that I
-can **convey my appreciation for a recipe to all other users**.
-
-...Questions and Acceptance Criteria
-
-## Move a Recipe to another Cupboard
-
-As a **logged-in user**, I want to **be able to like a recipe**, so that I
-can **convey my appreciation for a recipe to all other users**.
-
-...Questions and Acceptance Criteria
-
-## Favorite a Recipe
-
-As a **logged-in user**, I want to **mark a recipe as favorite**, so that I
-can **mark this as a good recipe and one to use at a later date**.
-
-- What happens when the user clicks the favorite button?
-  - The recipe is marked as a favorite and saved in the `saved` cupboard
-- What happens if the recipe is already in the `saved` cupboard?
-  - The recipe is updated to show favorited as true
-
-
-## Unfavorite a Recipe
-
-As a **logged-in user**, I want to **be unfavorite a recipe**, so that I
-can **retract my appreciation for a recipe and no longer see the recipe listed under my favorites cupboard**.
-
-### Questions
-
-- What if the user unfavorites a recipe that is saved in another cupboard?
-  - The user can still view the unfavorited recipe in those cupboards.
-- What if the user wants to re-add the recipe to favorites?
-  - The button changes to mark the recipe as a favorite again after unfavorite is clicked.
-- What is the user unfavorites all their recipes?
-  - The user's favorited cupboard will be empty.
-
-### Acceptance Criteria
-
-1. **Given** that I'm a user who is logged in and
-    - **When** I'm on the `/cupboards/favorited` route
-    - **Then** there will be a button to unfavorite the recipe next to each recipe.
-    - **When** I try to unfavorit the recipe
-    - **Then** I will see the unfavorite button change back to mark as favorite.
-3. **Given** that I have deleted all recipes from the favorited cupboard and navigate back to it
-    - **When** I am on the `/cupboards/favorited`
-    - **Then** I will see a message that states to favorite recipes to add to this cupboard.
-
-## User Profile Page
-
-As a **logged-in user**, I want to **be able to see all the recipes that I
-created**, so that I can **browse through all my thoughts I shared with the
-other users on GoodCooks**.
-
-
-### Questions
-
-- What will the user have access to from his homepage?
-  - The user will see his cupboards, a few random random recipes to try, and other cooking related news.
-- What cupboards will the user see?
-  - The user will have links to the 4 default cupboards: all saved recipes, cooked recipes, uncooked recipes, and favorited recipes.
-- What recipes will the user see upon logging in?
-  - The user will see 4 random recipes to try out when logging in. These change upon refresh.
-- What if the user wants to logout?
-  - The user will have a logout button on the navbar should they wish to log out.
-- What route is the homepage using?
-  - The homepage uses the '/' root directory. If the user is not logged in then this will just contain the random recipes to try withou the ability to add them to cupboards or rate.
-
-### Acceptance Criteria
-
-1. **Given** that I'm a logged-in user and
-   - **When** I'm on the `/` route
-   - **Then** I will see all my cupboards, recipes, and cooking news.
-2. **When** I click on any of my cupboard links
-   - **Then** I will be sent to the corresponding `/cupboards` route.
-3. **When** I view the recipes section of the home page
-   - **Then** I will see 4 random recipes with the ability to go to their page, save them, or rate them.
-4. **When** I click on the logout button
-   - **Then** I will be logged out and shown the homepage again without the welcome user message and access to cupboards or rating/saving recipes.
+1. **Given** I am a user who is not logged in and
+  - **When** I try to view the study page
+  - **Then** I am redicted to login to the website
+2. **Given** I am a user who is logged in and
+  - **When** I try to view the study page
+  - **Then** I am greeted with a start card that shows a begin studying button
+3. **Given** I am a user who is logged in and
+  - **When** I click the begin studying button
+  - **Then** I am shown a random question from the deck's question list
+4. **Given** I am a user who is logged in and
+  - **When** I click the show answer button
+  - **Then** I am shown the answer to the current question
+5. **Given** I am a user who is logged in and
+  - **When** I click the correct button after seeing the answer
+  - **Then** I am shown another random question and my score is incremented by 1
+6. **Given** I am a user who is logged in and
+  - **When** I click the incorrect answer button
+  - **Then** I am shown another random question without my score changing
